@@ -1,98 +1,116 @@
-# CreateInstaller.ps1 - Simple installer creation script for ArpMonitor
-
 param(
-    [string]$OutputDirectory = "..\Installer\Package"
+    [string]$OutputDirectory
 )
 
-Write-Host "Creating ArpMonitor installer package..." -ForegroundColor Green
+$ErrorActionPreference = 'Stop'
+$installerDir = $PSScriptRoot
+$projectDir = Split-Path -Parent $installerDir
+$sourceDir = Join-Path $installerDir 'Output\Application'
 
-# Create output directory if it doesn't exist
-if (!(Test-Path $OutputDirectory)) {
-    New-Item -ItemType Directory -Path $OutputDirectory -Force
+if ([string]::IsNullOrWhiteSpace($OutputDirectory)) {
+    $OutputDirectory = Join-Path $installerDir 'Package'
+} elseif (-not [System.IO.Path]::IsPathRooted($OutputDirectory)) {
+    $OutputDirectory = Join-Path $installerDir $OutputDirectory
 }
 
-# Get the current directory (where this script is located)
-$scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
+$OutputDirectory = [System.IO.Path]::GetFullPath($OutputDirectory)
+$installPath = Join-Path $OutputDirectory 'Install-ArpMonitor.bat'
+$uninstallPath = Join-Path $OutputDirectory 'Uninstall-ArpMonitor.bat'
 
-# Define source directories
-$sourceDir = "..\bin\Release\net8.0-windows"
-$destDir = $OutputDirectory
+if (-not (Test-Path -LiteralPath (Join-Path $sourceDir 'ArpMonitor.exe'))) {
+    throw "Release build not found at '$sourceDir'. Run BuildAndInstall.ps1 first."
+}
 
-# Copy all application files
-Write-Host "Copying application files..." -ForegroundColor Yellow
-Copy-Item "$sourceDir\*" $destDir -Recurse -Force
+New-Item -ItemType Directory -Path $OutputDirectory -Force | Out-Null
+Write-Host "Copying application files from $sourceDir" -ForegroundColor Yellow
+Copy-Item -Path (Join-Path $sourceDir '*') -Destination $OutputDirectory -Recurse -Force
 
-# Create a simple installer batch file that can be used to install the application
 $installScriptContent = @'
 @echo off
-echo Installing ArpMonitor...
-echo.
+setlocal
+title Install ArpMonitor
 
-REM Create installation directory
-if not exist "%ProgramFiles%\ArpMonitor" (
-    mkdir "%ProgramFiles%\ArpMonitor"
+net session >nul 2>&1
+if not "%errorlevel%"=="0" (
+    echo Requesting administrator permission...
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "Start-Process -FilePath '%~f0' -Verb RunAs"
+    if errorlevel 1 (
+        echo Could not request administrator permission.
+        pause
+        exit /b 1
+    )
+    exit /b 0
 )
 
-REM Copy files
-xcopy /E /I /Y "%~dp0*" "%ProgramFiles%\ArpMonitor\"
-
-REM Create desktop shortcut (optional)
-set "desktop=%USERPROFILE%\Desktop"
-if exist "%desktop%\ArpMonitor.lnk" (
-    del "%desktop%\ArpMonitor.lnk"
+set "InstallDir=%ProgramFiles%\ArpMonitor"
+if not exist "%~dp0ArpMonitor.exe" (
+    echo ArpMonitor.exe is missing. This package may be incomplete.
+    pause
+    exit /b 1
 )
 
-REM Create shortcut on desktop
-echo Set oWS = WScript.CreateObject("WScript.Shell") > "%temp%\create_shortcut.vbs"
-echo sLinkFile = "%desktop%\ArpMonitor.lnk" >> "%temp%\create_shortcut.vbs"
-echo Set oLink = oWS.CreateShortcut(sLinkFile) >> "%temp%\create_shortcut.vbs"
-echo oLink.TargetPath = "%ProgramFiles%\ArpMonitor\ArpMonitor.exe" >> "%temp%\create_shortcut.vbs"
-echo oLink.WorkingDirectory = "%ProgramFiles%\ArpMonitor" >> "%temp%\create_shortcut.vbs"
-echo oLink.Save >> "%temp%\create_shortcut.vbs"
-cscript //nologo "%temp%\create_shortcut.vbs"
-del "%temp%\create_shortcut.vbs"
+if not exist "%InstallDir%" mkdir "%InstallDir%"
+if errorlevel 1 goto :install_failed
+
+robocopy "%~dp0" "%InstallDir%" /E /R:2 /W:1 /XF "Install-ArpMonitor.bat" "Uninstall-ArpMonitor.bat" "*.pdb" >nul
+if errorlevel 8 goto :install_failed
+
+powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$w=New-Object -ComObject WScript.Shell; $s=$w.CreateShortcut([IO.Path]::Combine([Environment]::GetFolderPath('Desktop'),'ArpMonitor.lnk')); $s.TargetPath=Join-Path $env:ProgramFiles 'ArpMonitor\ArpMonitor.exe'; $s.WorkingDirectory=Join-Path $env:ProgramFiles 'ArpMonitor'; $s.Save()"
+if errorlevel 1 goto :shortcut_failed
 
 echo.
-echo ArpMonitor installed successfully!
-echo Press any key to exit...
+echo ArpMonitor was installed to "%InstallDir%".
+echo A desktop shortcut has been created.
 pause
+exit /b 0
+
+:shortcut_failed
+echo The application files were installed, but creating the desktop shortcut failed.
+echo You can start ArpMonitor from "%InstallDir%\ArpMonitor.exe".
+pause
+exit /b 1
+
+:install_failed
+echo Installation failed while creating the folder or copying application files.
+pause
+exit /b 1
 '@
 
-# Create the installation script
-$installScriptPath = Join-Path $OutputDirectory "Install-ArpMonitor.bat"
-Set-Content -Path $installScriptPath -Value $installScriptContent
-
-# Create uninstall script
 $uninstallScriptContent = @'
 @echo off
-echo Uninstalling ArpMonitor...
-echo.
+setlocal
+title Uninstall ArpMonitor
 
-REM Remove desktop shortcut
-set "desktop=%USERPROFILE%\Desktop"
-if exist "%desktop%\ArpMonitor.lnk" (
-    del "%desktop%\ArpMonitor.lnk"
+net session >nul 2>&1
+if not "%errorlevel%"=="0" (
+    echo Requesting administrator permission...
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "Start-Process -FilePath '%~f0' -Verb RunAs"
+    if errorlevel 1 (
+        echo Could not request administrator permission.
+        pause
+        exit /b 1
+    )
+    exit /b 0
 )
 
-REM Remove application directory
-if exist "%ProgramFiles%\ArpMonitor" (
-    rmdir /S /Q "%ProgramFiles%\ArpMonitor"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$p=[IO.Path]::Combine([Environment]::GetFolderPath('Desktop'),'ArpMonitor.lnk'); Remove-Item -LiteralPath $p -Force -ErrorAction SilentlyContinue"
+if errorlevel 1 echo Warning: the desktop shortcut could not be removed.
+
+set "InstallDir=%ProgramFiles%\ArpMonitor"
+if exist "%InstallDir%" rmdir /S /Q "%InstallDir%"
+if exist "%InstallDir%" (
+    echo Could not completely remove "%InstallDir%". Close ArpMonitor and try again.
+    pause
+    exit /b 1
 )
 
-echo.
-echo ArpMonitor uninstalled successfully!
-echo Press any key to exit...
+echo ArpMonitor has been removed.
 pause
+exit /b 0
 '@
 
-# Create the uninstallation script
-$uninstallScriptPath = Join-Path $OutputDirectory "Uninstall-ArpMonitor.bat"
-Set-Content -Path $uninstallScriptPath -Value $uninstallScriptContent
+Set-Content -LiteralPath $installPath -Value $installScriptContent -Encoding ASCII
+Set-Content -LiteralPath $uninstallPath -Value $uninstallScriptContent -Encoding ASCII
 
 Write-Host "Installer package created in: $OutputDirectory" -ForegroundColor Green
-Write-Host "Files included:" -ForegroundColor Yellow
-Get-ChildItem $OutputDirectory | ForEach-Object { Write-Host "  $($_.Name)" }
-
-Write-Host "Installation instructions:" -ForegroundColor Cyan
-Write-Host "1. Run Install-ArpMonitor.bat as Administrator"
-Write-Host "2. Run Uninstall-ArpMonitor.bat to remove the application"
+Write-Host 'Double-click Install-ArpMonitor.bat; Windows will request administrator permission.' -ForegroundColor Cyan

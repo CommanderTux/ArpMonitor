@@ -15,19 +15,21 @@ Settings are stored per user under `%LOCALAPPDATA%\ArpMonitor\appsettings.json`.
 
 The navigation uses five UIcons from Flaticon. Attribution and individual source pages are listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
+## License
+
+The ArpMonitor application source code is licensed under **GNU GPL-3.0-only**. See [LICENSE](LICENSE) for the license identifier and the full license text online. Third-party packages and icon assets retain their own licenses; see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
 ## Building the Application
 
 To build and create an installer for ArpMonitor, follow these steps:
 
-1. Open PowerShell in the ArpMonitor directory
-2. Run the following command:
+1. Open PowerShell in the ArpMonitor directory.
+2. Run:
    ```powershell
    .\BuildAndInstall.ps1
    ```
 
-This will:
-- Build the application in Release mode
-- Create an installer package in the `Installer/Package` directory
+This builds the application in Release mode and creates a package in `Installer/Package`.
 
 ## Installer Package Contents
 
@@ -36,27 +38,27 @@ The installer package contains:
 - `ArpMonitor.dll` - Application library
 - `appsettings.json` - Configuration file
 - `app.ico` - Application icon
-- `Install-ArpMonitor.bat` - Installation script (run as Administrator)
-- `Uninstall-ArpMonitor.bat` - Uninstallation script
+- `Install-ArpMonitor.bat` - Installer; double-click it and accept the Windows administrator prompt
+- `Uninstall-ArpMonitor.bat` - Uninstaller; double-click it and accept the Windows administrator prompt
 - All required dependency DLLs
 
 ## Installation
 
-1. Navigate to the `Installer/Package` directory
-2. Run `Install-ArpMonitor.bat` as Administrator
-3. The application will be installed in `Program Files\ArpMonitor`
+1. Navigate to `Installer/Package`.
+2. Double-click `Install-ArpMonitor.bat` and accept the Windows administrator prompt.
+3. The application is installed in `%ProgramFiles%\ArpMonitor`, with a desktop shortcut.
 
 ## Uninstallation
 
-1. Navigate to the `Installer/Package` directory
-2. Run `Uninstall-ArpMonitor.bat` as Administrator
-3. The application will be removed from Program Files
+1. Navigate to `Installer/Package`.
+2. Double-click `Uninstall-ArpMonitor.bat` and accept the Windows administrator prompt.
+3. The application folder and desktop shortcut are removed.
 
 ## Prerequisites
 
-- .NET 8.0 Runtime
+- .NET 8.0 Desktop Runtime (the package is framework-dependent and does not install .NET)
 - Windows with WPF support
-- Administrator privileges for installation
+- Administrator approval when prompted by the installer
 
 ## Dependencies
 

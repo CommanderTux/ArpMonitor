@@ -1,36 +1,25 @@
-# BuildAndInstall.ps1 - Complete build and install script for ArpMonitor
-
-Write-Host "Building and packaging ArpMonitor..." -ForegroundColor Green
+# Build the Release application and create the distributable installer package.
+$ErrorActionPreference = 'Stop'
+$projectDir = $PSScriptRoot
+$projectFile = Join-Path $projectDir 'ArpMonitor.csproj'
+$createInstaller = Join-Path $projectDir 'Installer\CreateInstaller.ps1'
+$buildOutput = Join-Path $projectDir 'Installer\Output\Application'
 
 try {
-    # Build the application
-    Write-Host "Building ArpMonitor application..." -ForegroundColor Yellow
-    dotnet build -c Release
-
+    Write-Host 'Building ArpMonitor in Release mode...' -ForegroundColor Yellow
+    & dotnet build $projectFile -c Release -o $buildOutput
     if ($LASTEXITCODE -ne 0) {
-        throw "Build failed"
+        throw "dotnet build failed with exit code $LASTEXITCODE."
     }
 
-    # Create installer package
-    Write-Host "Creating installer package..." -ForegroundColor Yellow
-    Set-Location .\Installer
-    .\CreateInstaller.ps1
+    Write-Host 'Creating installer package...' -ForegroundColor Yellow
+    & $createInstaller
 
-    if ($LASTEXITCODE -ne 0) {
-        throw "Installer creation failed"
-    }
-
-    Write-Host "Build and packaging completed successfully!" -ForegroundColor Green
-    Write-Host ""
-    Write-Host "The installer package is located in:" -ForegroundColor Cyan
-    Write-Host "..\Installer\Package" -ForegroundColor White
-    Write-Host ""
-    Write-Host "To install ArpMonitor:" -ForegroundColor Cyan
-    Write-Host "1. Navigate to ..\Installer\Package" -ForegroundColor White
-    Write-Host "2. Run Install-ArpMonitor.bat as Administrator" -ForegroundColor White
-    Write-Host "3. The application will be installed in Program Files\ArpMonitor" -ForegroundColor White
-
+    Write-Host ''
+    Write-Host 'Build and packaging completed.' -ForegroundColor Green
+    Write-Host "Package: $(Join-Path $projectDir 'Installer\Package')" -ForegroundColor Cyan
+    Write-Host 'Double-click Install-ArpMonitor.bat in that folder and accept the Windows administrator prompt.' -ForegroundColor Cyan
 } catch {
-    Write-Host "Error occurred: $($_.Exception.Message)" -ForegroundColor Red
+    Write-Error "Build or packaging failed: $($_.Exception.Message)"
     exit 1
 }

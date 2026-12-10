@@ -1,0 +1,9 @@
+SPDX-License-Identifier: GPL-3.0-only
+
+ArpMonitor application source code is licensed under the GNU General Public
+License, version 3 only. The complete license text is available at:
+
+https://www.gnu.org/licenses/gpl-3.0.txt
+
+Third-party dependencies and assets are governed by their respective licenses
+and are not relicensed by this notice. See THIRD-PARTY-NOTICES.md.

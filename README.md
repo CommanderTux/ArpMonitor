@@ -11,6 +11,10 @@ ArpMonitor is a Windows application for monitoring ARP (Address Resolution Proto
 
 Settings are stored per user under `%LOCALAPPDATA%\ArpMonitor\appsettings.json`. Log files are written to `%LOCALAPPDATA%\ArpMonitor` by default and roll over into numbered daily files when they reach the configured size.
 
+## Third-party assets
+
+The navigation uses five UIcons from Flaticon. Attribution and individual source pages are listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
 ## Building the Application
 
 To build and create an installer for ArpMonitor, follow these steps:

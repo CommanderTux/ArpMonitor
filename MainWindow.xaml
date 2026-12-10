@@ -236,6 +236,8 @@
                         <TextBlock Text="ArpMonitor" FontSize="28" FontWeight="SemiBold" Foreground="#FF21324B"/>
                         <TextBlock Text="ARP activity and IP-to-MAC monitoring for Windows" FontSize="15" Foreground="#FF667387" Margin="0,7,0,24"/>
                         <TextBlock Text="ArpMonitor listens for ARP packets on the selected network adapter, keeps a live table of observed IP and MAC addresses, and records activity to daily log files." TextWrapping="Wrap" FontSize="14"/>
+                        <TextBlock Text="Navigation icons designed by UIcons from Flaticon." Margin="0,18,0,0" Foreground="#FF667387"/>
+                        <TextBlock Text="See THIRD-PARTY-NOTICES.md for the individual icon sources and license information." TextWrapping="Wrap" Margin="0,4,0,0" Foreground="#FF667387"/>
                         <TextBlock Text="Version 1.0" Margin="0,20,0,0" Foreground="#FF667387"/>
                         <TextBlock Text="Packet capture requires Npcap and may require running ArpMonitor as Administrator." TextWrapping="Wrap" Margin="0,8,0,0" Foreground="#FF667387"/>
                     </StackPanel>

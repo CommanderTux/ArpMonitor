@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" Name="ArpMonitor" Language="1033" Version="1.0.0.0" Manufacturer="ArpMonitor" UpgradeCode="a1b2c3d4-e5f6-7890-a1b2-c3d4e5f67890">
+    <Package InstallerVersion="200" Compressed="yes" InstallScope="perMachine" />
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+    <MediaTemplate />
+
+    <Feature Id="ProductFeature" Title="ArpMonitor" Level="1">
+      <ComponentGroupRef Id="ProductComponents" />
+    </Feature>
+
+    <!-- Define the directory structure -->
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramFilesFolder">
+        <Directory Id="INSTALLFOLDER" Name="ArpMonitor" />
+      </Directory>
+      <Directory Id="DesktopFolder" Name="Desktop" />
+      <Directory Id="ProgramMenuFolder">
+        <Directory Id="ApplicationProgramsFolder" Name="ArpMonitor" />
+      </Directory>
+    </Directory>
+
+    <!-- Define the files to be installed -->
+    <ComponentGroup Id="ProductComponents" Directory="INSTALLFOLDER">
+      <Component Id="ArpMonitorExe" Guid="a1b2c3d4-e5f6-7890-a1b2-c3d4e5f67891">
+        <File Id="ArpMonitorExeFile" Name="ArpMonitor.exe" Source="..\bin\Release\net8.0-windows\ArpMonitor.exe" KeyPath="yes" />
+        <File Id="ArpMonitorDllFile" Name="ArpMonitor.dll" Source="..\bin\Release\net8.0-windows\ArpMonitor.dll" />
+        <File Id="ArpMonitorDepsJsonFile" Name="ArpMonitor.deps.json" Source="..\bin\Release\net8.0-windows\ArpMonitor.deps.json" />
+        <File Id="ArpMonitorRuntimeConfigFile" Name="ArpMonitor.runtimeconfig.json" Source="..\bin\Release\net8.0-windows\ArpMonitor.runtimeconfig.json" />
+        <File Id="AppSettingsFile" Name="appsettings.json" Source="..\bin\Release\net8.0-windows\appsettings.json" />
+        <File Id="AppIconFile" Name="app.ico" Source="..\bin\Release\net8.0-windows\app.ico" />
+      </Component>
+
+      <Component Id="SharpPcapDll" Guid="a1b2c3d4-e5f6-7890-a1b2-c3d4e5f67892">
+        <File Id="SharpPcapDllFile" Name="SharpPcap.dll" Source="..\bin\Release\net8.0-windows\SharpPcap.dll" KeyPath="yes" />
+      </Component>
+
+      <Component Id="PacketDotNetDll" Guid="a1b2c3d4-e5f6-7890-a1b2-c3d4e5f67893">
+        <File Id="PacketDotNetDllFile" Name="PacketDotNet.dll" Source="..\bin\Release\net8.0-windows\PacketDotNet.dll" KeyPath="yes" />
+      </Component>
+
+      <Component Id="EncodingCodePagesDll" Guid="a1b2c3d4-e5f6-7890-a1b2-c3d4e5f67894">
+        <File Id="EncodingCodePagesDllFile" Name="System.Text.Encoding.CodePages.dll" Source="..\bin\Release\net8.0-windows\System.Text.Encoding.CodePages.dll" KeyPath="yes" />
+      </Component>
+
+      <!-- Runtime directories -->
+      <Component Id="RuntimeDirectories" Guid="a1b2c3d4-e5f6-7890-a1b2-c3d4e5f67895">
+        <Directory Id="RuntimeFolder" Name="runtimes">
+          <Directory Id="WinFolder" Name="win">
+            <Directory Id="LibFolder" Name="lib">
+              <Directory Id="Net80Folder" Name="net8.0">
+                <Component Id="RuntimeComponent1" Guid="a1b2c3d4-e5f6-7890-a1b2-c3d4e5f67896">
+                  <File Id="RuntimeFile1" Name="System.Text.Encoding.CodePages.dll" Source="..\bin\Release\net8.0-windows\runtimes\win\lib\net8.0\System.Text.Encoding.CodePages.dll" KeyPath="yes" />
+                </Component>
+              </Directory>
+            </Directory>
+          </Directory>
+        </Directory>
+      </Component>
+    </ComponentGroup>
+
+    <!-- Create desktop shortcut -->
+    <DirectoryRef Id="DesktopFolder">
+      <Component Id="DesktopShortcut" Guid="a1b2c3d4-e5f6-7890-a1b2-c3d4e5f67897">
+        <Shortcut Id="DesktopShortcutExe"
+                  Name="ArpMonitor"
+                  Target="[INSTALLFOLDER]ArpMonitor.exe"
+                  WorkingDirectory="INSTALLFOLDER" />
+        <RemoveFolder Id="DesktopFolder" On="uninstall" />
+        <RegistryValue Id="RegistryDesktopShortcut" Root="HKCU" Key="Software\[Manufacturer]\[ProductName]" Name="DesktopShortcut" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </DirectoryRef>
+
+    <!-- Create Start Menu shortcut -->
+    <DirectoryRef Id="ApplicationProgramsFolder">
+      <Component Id="StartMenuShortcut" Guid="a1b2c3d4-e5f6-7890-a1b2-c3d4e5f67898">
+        <Shortcut Id="StartMenuShortcutExe"
+                  Name="ArpMonitor"
+                  Target="[INSTALLFOLDER]ArpMonitor.exe"
+                  WorkingDirectory="INSTALLFOLDER" />
+        <RemoveFolder Id="ApplicationProgramsFolder" On="uninstall" />
+        <RegistryValue Id="RegistryStartMenuShortcut" Root="HKCU" Key="Software\[Manufacturer]\[ProductName]" Name="StartMenuShortcut" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </DirectoryRef>
+
+    <!-- Add the shortcuts to the feature -->
+    <Feature Id="ProductFeature" Title="ArpMonitor" Level="1">
+      <ComponentGroupRef Id="ProductComponents" />
+      <ComponentRef Id="DesktopShortcut" />
+      <ComponentRef Id="StartMenuShortcut" />
+    </Feature>
+  </Product>
+</Wix>

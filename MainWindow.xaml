@@ -1,0 +1,241 @@
+<Window x:Class="ArpMonitor.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ArpMonitor" Height="760" Width="1220" MinHeight="620" MinWidth="960"
+        WindowStartupLocation="CenterScreen" Background="#FFF4F6F9">
+    <Window.Resources>
+        <Style x:Key="NavButton" TargetType="Button">
+            <Setter Property="Margin" Value="10,4"/>
+            <Setter Property="Padding" Value="12,12"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="NavBorder" Background="{TemplateBinding Background}" CornerRadius="7" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="NavBorder" Property="Background" Value="#FFE8EEF7"/></Trigger>
+                            <Trigger Property="IsPressed" Value="True"><Setter TargetName="NavBorder" Property="Background" Value="#FFD8E5F5"/></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="DataGrid">
+            <Setter Property="AutoGenerateColumns" Value="False"/>
+            <Setter Property="CanUserAddRows" Value="False"/>
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="AlternatingRowBackground" Value="#FFF1F4FA"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="HeadersVisibility" Value="Column"/>
+            <Setter Property="RowHeaderWidth" Value="0"/>
+            <Setter Property="SelectionMode" Value="Extended"/>
+            <Setter Property="SelectionUnit" Value="FullRow"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Background" Value="White"/>
+        </Style>
+    </Window.Resources>
+
+    <DockPanel>
+        <Border DockPanel.Dock="Left" Width="168" Background="White" BorderBrush="#FFDCE2EA" BorderThickness="0,0,1,0">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top" Margin="16,18,12,18">
+                    <TextBlock Text="ArpMonitor" FontSize="20" FontWeight="Bold" Foreground="#FF21324B"/>
+                    <TextBlock Text="Network activity" FontSize="11" Foreground="#FF778399" Margin="0,3,0,0"/>
+                </StackPanel>
+                <StackPanel>
+                    <Button Style="{StaticResource NavButton}" Click="NavigateEvents_Click"><StackPanel Orientation="Horizontal"><TextBlock Text="▤" Width="28" FontSize="18"/><TextBlock Text="Events" VerticalAlignment="Center"/></StackPanel></Button>
+                    <Button Style="{StaticResource NavButton}" Click="NavigateLog_Click"><StackPanel Orientation="Horizontal"><TextBlock Text="◷" Width="28" FontSize="18"/><TextBlock Text="ARP Log" VerticalAlignment="Center"/></StackPanel></Button>
+                    <Button Style="{StaticResource NavButton}" Click="NavigateHosts_Click"><StackPanel Orientation="Horizontal"><TextBlock Text="⌘" Width="28" FontSize="18"/><TextBlock Text="IP - MAC" VerticalAlignment="Center"/></StackPanel></Button>
+                    <Button Style="{StaticResource NavButton}" Click="NavigateOptions_Click"><StackPanel Orientation="Horizontal"><TextBlock Text="⚙" Width="28" FontSize="18"/><TextBlock Text="Options" VerticalAlignment="Center"/></StackPanel></Button>
+                    <Button Style="{StaticResource NavButton}" Click="NavigateAbout_Click"><StackPanel Orientation="Horizontal"><TextBlock Text="ⓘ" Width="28" FontSize="18"/><TextBlock Text="About" VerticalAlignment="Center"/></StackPanel></Button>
+                </StackPanel>
+                <Border DockPanel.Dock="Bottom" Margin="14,10" Padding="10" Background="#FFF5F7FA" CornerRadius="6">
+                    <StackPanel>
+                        <TextBlock Text="CAPTURE STATUS" FontSize="10" FontWeight="SemiBold" Foreground="#FF7A8596"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,7,0,0">
+                            <Ellipse x:Name="StatusDot" Width="9" Height="9" Fill="Gray" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="StatusText" Text="Stopped" Margin="7,0,0,0" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </DockPanel>
+        </Border>
+
+        <DockPanel>
+            <Border DockPanel.Dock="Top" Background="White" Padding="16,12" BorderBrush="#FFDCE2EA" BorderThickness="0,0,0,1">
+                <DockPanel LastChildFill="False">
+                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                        <TextBlock Text="Network adapter" VerticalAlignment="Center" Foreground="#FF5C687A" Margin="0,0,8,0"/>
+                        <ComboBox x:Name="InterfaceCombo" Width="300" DisplayMemberPath="DisplayName" SelectionChanged="InterfaceCombo_SelectionChanged"/>
+                        <Button x:Name="StartButton" Content="Start monitoring" Padding="14,6" Margin="10,0,0,0" Click="StartButton_Click" Background="#FF2267C7" Foreground="White" BorderBrush="#FF2267C7"/>
+                        <Button x:Name="StopButton" Content="Stop" Padding="14,6" Margin="7,0,0,0" Click="StopButton_Click" IsEnabled="False"/>
+                    </StackPanel>
+                    <TextBlock x:Name="PageTitle" Text="Events" FontSize="22" FontWeight="SemiBold" Foreground="#FF21324B" VerticalAlignment="Center"/>
+                </DockPanel>
+            </Border>
+
+            <StatusBar DockPanel.Dock="Bottom" Background="White" BorderBrush="#FFDCE2EA" BorderThickness="0,1,0,0">
+                <StatusBarItem><TextBlock x:Name="CountsText" Text="ARP: 0  |  Hosts: 0  |  Alerts: 0"/></StatusBarItem>
+                <Separator/>
+                <StatusBarItem><TextBlock x:Name="LogPathText" Text="Log: (not started)"/></StatusBarItem>
+            </StatusBar>
+
+            <Grid Margin="16">
+                <!-- Events -->
+                <Border x:Name="EventsPage" Background="White" CornerRadius="7" BorderBrush="#FFDCE2EA" BorderThickness="1" Padding="12">
+                    <DockPanel>
+                        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+                            <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                                <TextBox x:Name="EventSearchBox" Width="210" Padding="7,5" Margin="0,0,8,0" ToolTip="Search IP, MAC, or event details" TextChanged="EventSearchBox_TextChanged"/>
+                                <Button Content="Clear events" Padding="10,5" Click="ClearEvents_Click"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Show" VerticalAlignment="Center" Foreground="#FF667387" Margin="0,0,8,0"/>
+                                <ComboBox x:Name="EventFilterCombo" Width="210" SelectedIndex="0" SelectionChanged="EventFilterCombo_SelectionChanged">
+                                    <ComboBoxItem Content="All events"/>
+                                    <ComboBoxItem Content="New activity"/>
+                                    <ComboBoxItem Content="New station"/>
+                                    <ComboBoxItem Content="Changed ethernet address"/>
+                                    <ComboBoxItem Content="Ethernet mismatch"/>
+                                </ComboBox>
+                            </StackPanel>
+                        </DockPanel>
+                        <DataGrid x:Name="EventsGrid">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Date / time" Binding="{Binding Timestamp, StringFormat=yyyy-MM-dd HH:mm:ss}" Width="185"/>
+                                <DataGridTextColumn Header="Type" Binding="{Binding Type}" Width="220"/>
+                                <DataGridTextColumn Header="Details" Binding="{Binding Details}" Width="*"/>
+                            </DataGrid.Columns>
+                            <DataGrid.ContextMenu>
+                                <ContextMenu>
+                                    <MenuItem Header="Info about IP…" Click="EventInfo_Click"/>
+                                    <MenuItem Header="Copy selected" Click="CopySelectedEvents_Click"/>
+                                    <MenuItem Header="Copy IP address" Click="CopyEventIp_Click"/>
+                                    <Separator/>
+                                    <MenuItem Header="Select all" Click="SelectAllEvents_Click"/>
+                                    <MenuItem Header="Invert selection" Click="InvertEventsSelection_Click"/>
+                                    <Separator/>
+                                    <MenuItem Header="Clear all events" Click="ClearEvents_Click"/>
+                                </ContextMenu>
+                            </DataGrid.ContextMenu>
+                        </DataGrid>
+                    </DockPanel>
+                </Border>
+
+                <!-- ARP log -->
+                <Border x:Name="LogPage" Visibility="Collapsed" Background="White" CornerRadius="7" BorderBrush="#FFDCE2EA" BorderThickness="1" Padding="12">
+                    <DockPanel>
+                        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+                            <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                                <TextBox x:Name="LogSearchBox" Width="210" Padding="7,5" Margin="0,0,8,0" ToolTip="Search the selected log" TextChanged="LogSearchBox_TextChanged"/>
+                                <Button Content="Open log folder" Padding="10,5" Margin="0,0,8,0" Click="OpenLogFolder_Click"/>
+                                <Button Content="Refresh" Padding="10,5" Click="RefreshLogs_Click"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Log file" VerticalAlignment="Center" Foreground="#FF667387" Margin="0,0,8,0"/>
+                                <ComboBox x:Name="LogFileCombo" Width="260" DisplayMemberPath="DisplayName" SelectionChanged="LogFileCombo_SelectionChanged"/>
+                            </StackPanel>
+                        </DockPanel>
+                        <DataGrid x:Name="LogGrid">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Date / time" Binding="{Binding Timestamp, StringFormat=yyyy-MM-dd HH:mm:ss.fff}" Width="220"/>
+                                <DataGridTextColumn Header="Type" Binding="{Binding Type}" Width="180"/>
+                                <DataGridTextColumn Header="Details" Binding="{Binding Details}" Width="*"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </DockPanel>
+                </Border>
+
+                <!-- IP to MAC table -->
+                <Border x:Name="HostsPage" Visibility="Collapsed" Background="White" CornerRadius="7" BorderBrush="#FFDCE2EA" BorderThickness="1" Padding="12">
+                    <DockPanel>
+                        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+                            <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                                <CheckBox x:Name="ShowMultiIpCheck" Content="Show only MAC addresses with several IP addresses" VerticalAlignment="Center" Margin="0,0,14,0" Checked="ShowMultiIpCheck_Changed" Unchecked="ShowMultiIpCheck_Changed"/>
+                                <Button Content="Save snapshot…" Padding="10,5" Margin="0,0,8,0" Click="SaveListMenuItem_Click"/>
+                                <Button x:Name="ClearHostsButton" Content="Clear table" Padding="10,5" Click="ClearButton_Click" IsEnabled="False"/>
+                            </StackPanel>
+                            <TextBlock x:Name="HostCountText" Text="Known IP / MAC pairs" VerticalAlignment="Center" Foreground="#FF667387"/>
+                        </DockPanel>
+                        <DataGrid x:Name="ArpGrid">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="IP" Binding="{Binding IpAddress}" Width="190"/>
+                                <DataGridTextColumn Header="MAC" Binding="{Binding MacAddress}" Width="230" FontFamily="Consolas"/>
+                                <DataGridTextColumn Header="Last update" Binding="{Binding LastSeen, StringFormat=yyyy-MM-dd HH:mm:ss}" Width="210"/>
+                                <DataGridTextColumn Header="Last scanning" Binding="{Binding LastSeen, StringFormat=yyyy-MM-dd HH:mm:ss}" Width="210"/>
+                                <DataGridTextColumn Header="Packets / alerts" Binding="{Binding PacketCount}" Width="*"/>
+                            </DataGrid.Columns>
+                            <DataGrid.ContextMenu>
+                                <ContextMenu>
+                                    <MenuItem Header="Info about IP…" Click="HostInfo_Click"/>
+                                    <MenuItem Header="Copy IP address" Click="CopyHostIp_Click"/>
+                                    <MenuItem Header="Copy MAC address" Click="CopyHostMac_Click"/>
+                                    <Separator/>
+                                    <MenuItem Header="Delete selected" Click="DeleteSelectedHosts_Click"/>
+                                    <MenuItem Header="Clear all" Click="ClearButton_Click"/>
+                                </ContextMenu>
+                            </DataGrid.ContextMenu>
+                        </DataGrid>
+                    </DockPanel>
+                </Border>
+
+                <!-- Options -->
+                <Border x:Name="OptionsPage" Visibility="Collapsed" Background="White" CornerRadius="7" BorderBrush="#FFDCE2EA" BorderThickness="1" Padding="18">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel MaxWidth="900" HorizontalAlignment="Left">
+                            <TextBlock Text="Network adapters" FontWeight="SemiBold" Foreground="#FF34445A" Margin="0,0,0,7"/>
+                            <ListBox x:Name="OptionsInterfaceList" Height="126" DisplayMemberPath="DisplayName" SelectionChanged="OptionsInterfaceList_SelectionChanged"/>
+
+                            <StackPanel Orientation="Horizontal" Margin="0,12,0,16">
+                                <CheckBox x:Name="PromiscuousCheck" Content="Capture in promiscuous mode" IsChecked="True" VerticalAlignment="Center"/>
+                                <TextBlock Text="   Keep hosts seen within (minutes)" VerticalAlignment="Center" Margin="18,0,8,0"/>
+                                <TextBox x:Name="WindowMinutesBox" Text="30" Width="64" Padding="5,3"/>
+                                <CheckBox x:Name="IncludeLinkLocalCheck" Content="Include 169.254.x.x addresses" Margin="18,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+
+                            <GroupBox Header="ARP log" Padding="10" Margin="0,0,0,12">
+                                <Grid>
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="90"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <TextBlock Text="Maximum file size (MB)" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                    <TextBox x:Name="MaxLogSizeBox" Grid.Column="1" Text="50" Padding="5,3"/>
+                                    <TextBox x:Name="LogDirectoryBox" Grid.Column="2" Margin="14,0,8,0" Padding="5,3"/>
+                                    <Button Grid.Column="3" Content="Browse…" Padding="10,4" Click="BrowseLogDirectory_Click"/>
+                                </Grid>
+                            </GroupBox>
+
+                            <GroupBox Header="Events" Padding="10" Margin="0,0,0,12">
+                                <UniformGrid Columns="3">
+                                    <CheckBox x:Name="TrackActivityCheck" Content="New activity" IsChecked="True" Margin="4"/>
+                                    <CheckBox x:Name="TrackNewStationCheck" Content="New station" IsChecked="True" Margin="4"/>
+                                    <CheckBox x:Name="TrackMacChangeCheck" Content="Changed ethernet address" IsChecked="True" Margin="4"/>
+                                    <CheckBox x:Name="TrackMismatchCheck" Content="Ethernet mismatch" IsChecked="True" Margin="4"/>
+                                    <CheckBox x:Name="LogRoutineCheck" Content="Record routine ARP packets in event log" IsChecked="True" Margin="4"/>
+                                    <CheckBox x:Name="ShowPopupCheck" Content="Show alert in status bar" IsChecked="True" Margin="4"/>
+                                    <CheckBox x:Name="PlaySoundCheck" Content="Play sound for alerts" Margin="4"/>
+                                </UniformGrid>
+                            </GroupBox>
+
+                            <Button Content="Apply options" HorizontalAlignment="Left" Padding="14,6" Click="ApplyOptions_Click"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+
+                <!-- About -->
+                <Border x:Name="AboutPage" Visibility="Collapsed" Background="White" CornerRadius="7" BorderBrush="#FFDCE2EA" BorderThickness="1" Padding="28">
+                    <StackPanel MaxWidth="650" HorizontalAlignment="Left">
+                        <TextBlock Text="ArpMonitor" FontSize="28" FontWeight="SemiBold" Foreground="#FF21324B"/>
+                        <TextBlock Text="ARP activity and IP-to-MAC monitoring for Windows" FontSize="15" Foreground="#FF667387" Margin="0,7,0,24"/>
+                        <TextBlock Text="ArpMonitor listens for ARP packets on the selected network adapter, keeps a live table of observed IP and MAC addresses, and records activity to daily log files." TextWrapping="Wrap" FontSize="14"/>
+                        <TextBlock Text="Version 1.0" Margin="0,20,0,0" Foreground="#FF667387"/>
+                        <TextBlock Text="Packet capture requires Npcap and may require running ArpMonitor as Administrator." TextWrapping="Wrap" Margin="0,8,0,0" Foreground="#FF667387"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </DockPanel>
+    </DockPanel>
+</Window>

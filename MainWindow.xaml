@@ -38,11 +38,64 @@
             <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="Background" Value="White"/>
         </Style>
-        <ImageBrush x:Key="EventsIconMask" ImageSource="/ArpMonitor;component/calendar-day.png" Stretch="Uniform"/>
-        <ImageBrush x:Key="LogIconMask" ImageSource="/ArpMonitor;component/log-file.png" Stretch="Uniform"/>
-        <ImageBrush x:Key="HostsIconMask" ImageSource="/ArpMonitor;component/table-list.png" Stretch="Uniform"/>
-        <ImageBrush x:Key="OptionsIconMask" ImageSource="/ArpMonitor;component/settings.png" Stretch="Uniform"/>
-        <ImageBrush x:Key="AboutIconMask" ImageSource="/ArpMonitor;component/info.png" Stretch="Uniform"/>
+        <DrawingImage x:Key="EventsIcon">
+            <DrawingImage.Drawing>
+                <GeometryDrawing Brush="Transparent" Geometry="M5,6 H19 V20 H5 Z M8,4 V8 M16,4 V8 M5,10 H19 M8,14 H10 M14,14 H16 M8,17 H10 M14,17 H16">
+                    <GeometryDrawing.Pen><Pen Brush="#FF4776BE" Thickness="2" StartLineCap="Round" EndLineCap="Round" LineJoin="Round"/></GeometryDrawing.Pen>
+                </GeometryDrawing>
+            </DrawingImage.Drawing>
+        </DrawingImage>
+        <DrawingImage x:Key="LogIcon">
+            <DrawingImage.Drawing>
+                <GeometryDrawing Brush="Transparent" Geometry="M6,3 H15 L19,7 V21 H6 Z M15,3 V7 H19 M9,11 H16 M9,15 H16 M9,18 H14">
+                    <GeometryDrawing.Pen><Pen Brush="#FF328579" Thickness="2" StartLineCap="Round" EndLineCap="Round" LineJoin="Round"/></GeometryDrawing.Pen>
+                </GeometryDrawing>
+            </DrawingImage.Drawing>
+        </DrawingImage>
+        <DrawingImage x:Key="HostsIcon">
+            <DrawingImage.Drawing>
+                <GeometryDrawing Brush="Transparent" Geometry="M4,5 H20 V19 H4 Z M4,10 H20 M4,15 H20 M10,5 V19 M15,5 V19">
+                    <GeometryDrawing.Pen><Pen Brush="#FF765CB3" Thickness="2" StartLineCap="Round" EndLineCap="Round" LineJoin="Round"/></GeometryDrawing.Pen>
+                </GeometryDrawing>
+            </DrawingImage.Drawing>
+        </DrawingImage>
+        <DrawingImage x:Key="OptionsIcon">
+            <DrawingImage.Drawing>
+                <DrawingGroup>
+                    <GeometryDrawing Geometry="M4,7 H20 M4,12 H20 M4,17 H20">
+                        <GeometryDrawing.Pen><Pen Brush="#FFB9772E" Thickness="2" StartLineCap="Round" EndLineCap="Round"/></GeometryDrawing.Pen>
+                    </GeometryDrawing>
+                    <GeometryDrawing Brush="#FFEAF3FA">
+                        <GeometryDrawing.Geometry><EllipseGeometry Center="8,7" RadiusX="2.5" RadiusY="2.5"/></GeometryDrawing.Geometry>
+                        <GeometryDrawing.Pen><Pen Brush="#FFB9772E" Thickness="2"/></GeometryDrawing.Pen>
+                    </GeometryDrawing>
+                    <GeometryDrawing Brush="#FFEAF3FA">
+                        <GeometryDrawing.Geometry><EllipseGeometry Center="15,12" RadiusX="2.5" RadiusY="2.5"/></GeometryDrawing.Geometry>
+                        <GeometryDrawing.Pen><Pen Brush="#FFB9772E" Thickness="2"/></GeometryDrawing.Pen>
+                    </GeometryDrawing>
+                    <GeometryDrawing Brush="#FFEAF3FA">
+                        <GeometryDrawing.Geometry><EllipseGeometry Center="10,17" RadiusX="2.5" RadiusY="2.5"/></GeometryDrawing.Geometry>
+                        <GeometryDrawing.Pen><Pen Brush="#FFB9772E" Thickness="2"/></GeometryDrawing.Pen>
+                    </GeometryDrawing>
+                </DrawingGroup>
+            </DrawingImage.Drawing>
+        </DrawingImage>
+        <DrawingImage x:Key="AboutIcon">
+            <DrawingImage.Drawing>
+                <DrawingGroup>
+                    <GeometryDrawing Brush="Transparent">
+                        <GeometryDrawing.Geometry><EllipseGeometry Center="12,12" RadiusX="9" RadiusY="9"/></GeometryDrawing.Geometry>
+                        <GeometryDrawing.Pen><Pen Brush="#FF347D91" Thickness="2"/></GeometryDrawing.Pen>
+                    </GeometryDrawing>
+                    <GeometryDrawing Geometry="M12,11 V17">
+                        <GeometryDrawing.Pen><Pen Brush="#FF347D91" Thickness="2.5" StartLineCap="Round" EndLineCap="Round"/></GeometryDrawing.Pen>
+                    </GeometryDrawing>
+                    <GeometryDrawing Brush="#FF347D91">
+                        <GeometryDrawing.Geometry><EllipseGeometry Center="12,7.5" RadiusX="1" RadiusY="1"/></GeometryDrawing.Geometry>
+                    </GeometryDrawing>
+                </DrawingGroup>
+            </DrawingImage.Drawing>
+        </DrawingImage>
     </Window.Resources>
 
     <DockPanel>
@@ -53,11 +106,11 @@
                     <TextBlock Text="Network activity" FontSize="11" Foreground="#FF778399" Margin="0,3,0,0"/>
                 </StackPanel>
                 <StackPanel>
-                    <Button x:Name="EventsNavButton" Style="{StaticResource NavButton}" Click="NavigateEvents_Click"><StackPanel Orientation="Horizontal"><Rectangle Width="19" Height="19" Fill="#FF4776BE" OpacityMask="{StaticResource EventsIconMask}" Margin="7.5,0,18.5,0"/><TextBlock Text="Events" VerticalAlignment="Center"/></StackPanel></Button>
-                    <Button x:Name="LogNavButton" Style="{StaticResource NavButton}" Click="NavigateLog_Click"><StackPanel Orientation="Horizontal"><Rectangle Width="19" Height="19" Fill="#FF328579" OpacityMask="{StaticResource LogIconMask}" Margin="7.5,0,18.5,0"/><TextBlock Text="ARP Log" VerticalAlignment="Center"/></StackPanel></Button>
-                    <Button x:Name="HostsNavButton" Style="{StaticResource NavButton}" Click="NavigateHosts_Click"><StackPanel Orientation="Horizontal"><Rectangle Width="19" Height="19" Fill="#FF765CB3" OpacityMask="{StaticResource HostsIconMask}" Margin="7.5,0,18.5,0"/><TextBlock Text="IP - MAC" VerticalAlignment="Center"/></StackPanel></Button>
-                    <Button x:Name="OptionsNavButton" Style="{StaticResource NavButton}" Click="NavigateOptions_Click"><StackPanel Orientation="Horizontal"><Rectangle Width="19" Height="19" Fill="#FFB9772E" OpacityMask="{StaticResource OptionsIconMask}" Margin="7.5,0,18.5,0"/><TextBlock Text="Options" VerticalAlignment="Center"/></StackPanel></Button>
-                    <Button x:Name="AboutNavButton" Style="{StaticResource NavButton}" Click="NavigateAbout_Click"><StackPanel Orientation="Horizontal"><Rectangle Width="19" Height="19" Fill="#FF347D91" OpacityMask="{StaticResource AboutIconMask}" Margin="7.5,0,18.5,0"/><TextBlock Text="About" VerticalAlignment="Center"/></StackPanel></Button>
+                    <Button x:Name="EventsNavButton" Style="{StaticResource NavButton}" Click="NavigateEvents_Click"><StackPanel Orientation="Horizontal"><Image Width="19" Height="19" Source="{StaticResource EventsIcon}" Margin="7.5,0,18.5,0"/><TextBlock Text="Events" VerticalAlignment="Center"/></StackPanel></Button>
+                    <Button x:Name="LogNavButton" Style="{StaticResource NavButton}" Click="NavigateLog_Click"><StackPanel Orientation="Horizontal"><Image Width="19" Height="19" Source="{StaticResource LogIcon}" Margin="7.5,0,18.5,0"/><TextBlock Text="ARP Log" VerticalAlignment="Center"/></StackPanel></Button>
+                    <Button x:Name="HostsNavButton" Style="{StaticResource NavButton}" Click="NavigateHosts_Click"><StackPanel Orientation="Horizontal"><Image Width="19" Height="19" Source="{StaticResource HostsIcon}" Margin="7.5,0,18.5,0"/><TextBlock Text="IP - MAC" VerticalAlignment="Center"/></StackPanel></Button>
+                    <Button x:Name="OptionsNavButton" Style="{StaticResource NavButton}" Click="NavigateOptions_Click"><StackPanel Orientation="Horizontal"><Image Width="19" Height="19" Source="{StaticResource OptionsIcon}" Margin="7.5,0,18.5,0"/><TextBlock Text="Options" VerticalAlignment="Center"/></StackPanel></Button>
+                    <Button x:Name="AboutNavButton" Style="{StaticResource NavButton}" Click="NavigateAbout_Click"><StackPanel Orientation="Horizontal"><Image Width="19" Height="19" Source="{StaticResource AboutIcon}" Margin="7.5,0,18.5,0"/><TextBlock Text="About" VerticalAlignment="Center"/></StackPanel></Button>
                 </StackPanel>
                 <Border DockPanel.Dock="Bottom" Margin="14,10" Padding="10" Background="Transparent" CornerRadius="6">
                     <StackPanel>
@@ -236,7 +289,7 @@
                         <TextBlock Text="ArpMonitor" FontSize="28" FontWeight="SemiBold" Foreground="#FF21324B"/>
                         <TextBlock Text="ARP activity and IP-to-MAC monitoring for Windows" FontSize="15" Foreground="#FF667387" Margin="0,7,0,24"/>
                         <TextBlock Text="ArpMonitor listens for ARP packets on the selected network adapter, keeps a live table of observed IP and MAC addresses, and records activity to daily log files." TextWrapping="Wrap" FontSize="14"/>
-                        <TextBlock Text="Navigation icons designed by UIcons from Flaticon." Margin="0,18,0,0" Foreground="#FF667387"/>
+                        <TextBlock Text="Navigation symbols are drawn with native WPF vector geometry." Margin="0,18,0,0" Foreground="#FF667387"/>
                         <TextBlock Text="See THIRD-PARTY-NOTICES.md for the individual icon sources and license information." TextWrapping="Wrap" Margin="0,4,0,0" Foreground="#FF667387"/>
                         <TextBlock Text="Version 1.0" Margin="0,20,0,0" Foreground="#FF667387"/>
                         <TextBlock Text="Packet capture requires Npcap and may require running ArpMonitor as Administrator." TextWrapping="Wrap" Margin="0,8,0,0" Foreground="#FF667387"/>

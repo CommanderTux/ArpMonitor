@@ -1,15 +1,8 @@
 # Third-party notices
 
-## Navigation icons
+ArpMonitor uses the following NuGet packages. Each package remains under its own license; those licenses are not replaced by the ArpMonitor GPL-3.0-only license.
 
-The Events, ARP Log, IP - MAC, Options, and About navigation icons are from the UIcons interface icon library on Flaticon.
+- [SharpPcap 6.3.1](https://github.com/dotpcap/sharppcap) — MIT License.
+- [PacketDotNet 1.4.8](https://github.com/dotpcap/packetnet) — Mozilla Public License 2.0.
 
-Attribution: **Designed by UIcons from Flaticon**.
-
-- Calendar day: https://www.flaticon.com/free-icon-font/calendar-day_9586165
-- Log file: https://www.flaticon.com/free-icon-font/log-file_19005638
-- Table list: https://www.flaticon.com/free-icon-font/table-list_10742318
-- Settings: https://www.flaticon.com/free-icon-font/settings_3917058
-- Info: https://www.flaticon.com/free-icon-font/info_3916699
-
-Flaticon identifies these interface icons as free for personal and commercial use with attribution. See the [Flaticon terms](https://www.flaticon.com/legal/) and each source page for the applicable conditions.
+The navigation symbols are original WPF vector drawings and do not use Flaticon assets.

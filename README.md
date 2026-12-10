@@ -13,7 +13,7 @@ Settings are stored per user under `%LOCALAPPDATA%\ArpMonitor\appsettings.json`.
 
 ## Third-party assets
 
-The navigation uses five UIcons from Flaticon. Attribution and individual source pages are listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+The navigation symbols are drawn directly as WPF vector geometry; the project does not bundle third-party icon files. Third-party package notices are listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 ## License
 

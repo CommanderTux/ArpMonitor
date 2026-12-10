@@ -29,8 +29,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Remove="calendar-day.png;log-file.png;table-list.png;settings.png;info.png" />
-    <Resource Include="calendar-day.png;log-file.png;table-list.png;settings.png;info.png" />
   </ItemGroup>
 
   <!-- The Tools/ folder holds one-shot helpers (icon generator, etc.).

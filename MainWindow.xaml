@@ -76,7 +76,7 @@
                 <DockPanel LastChildFill="False">
                     <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
                         <TextBlock Text="Network adapter" VerticalAlignment="Center" Foreground="#FF5C687A" Margin="0,0,8,0"/>
-                        <ComboBox x:Name="InterfaceCombo" Width="300" DisplayMemberPath="DisplayName" SelectionChanged="InterfaceCombo_SelectionChanged"/>
+                        <ComboBox x:Name="InterfaceCombo" Width="300" DisplayMemberPath="DisplayName" VerticalContentAlignment="Center" SelectionChanged="InterfaceCombo_SelectionChanged"/>
                         <Button x:Name="StartButton" Content="Start monitoring" Padding="14,6" Margin="10,0,0,0" Click="StartButton_Click" Background="#FF2267C7" Foreground="White" BorderBrush="#FF2267C7"/>
                         <Button x:Name="StopButton" Content="Stop" Padding="14,6" Margin="7,0,0,0" Click="StopButton_Click" IsEnabled="False"/>
                     </StackPanel>
@@ -101,7 +101,7 @@
                             </StackPanel>
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="Show" VerticalAlignment="Center" Foreground="#FF667387" Margin="0,0,8,0"/>
-                                <ComboBox x:Name="EventFilterCombo" Width="210" SelectedIndex="0" SelectionChanged="EventFilterCombo_SelectionChanged">
+                                <ComboBox x:Name="EventFilterCombo" Width="210" VerticalContentAlignment="Center" SelectedIndex="0" SelectionChanged="EventFilterCombo_SelectionChanged">
                                     <ComboBoxItem Content="All events"/>
                                     <ComboBoxItem Content="New activity"/>
                                     <ComboBoxItem Content="New station"/>
@@ -143,7 +143,7 @@
                             </StackPanel>
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="Log file" VerticalAlignment="Center" Foreground="#FF667387" Margin="0,0,8,0"/>
-                                <ComboBox x:Name="LogFileCombo" Width="260" DisplayMemberPath="DisplayName" SelectionChanged="LogFileCombo_SelectionChanged"/>
+                                <ComboBox x:Name="LogFileCombo" Width="260" DisplayMemberPath="DisplayName" VerticalContentAlignment="Center" SelectionChanged="LogFileCombo_SelectionChanged"/>
                             </StackPanel>
                         </DockPanel>
                         <DataGrid x:Name="LogGrid">

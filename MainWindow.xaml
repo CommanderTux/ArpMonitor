@@ -18,8 +18,8 @@
                             <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/>
                         </Border>
                         <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="NavBorder" Property="Background" Value="#FFE8EEF7"/></Trigger>
-                            <Trigger Property="IsPressed" Value="True"><Setter TargetName="NavBorder" Property="Background" Value="#FFD8E5F5"/></Trigger>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="NavBorder" Property="Background" Value="#FFDDEAF5"/></Trigger>
+                            <Trigger Property="IsPressed" Value="True"><Setter TargetName="NavBorder" Property="Background" Value="#FFCFDFED"/></Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
@@ -38,23 +38,28 @@
             <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="Background" Value="White"/>
         </Style>
+        <ImageBrush x:Key="EventsIconMask" ImageSource="/ArpMonitor;component/calendar-day.png" Stretch="Uniform"/>
+        <ImageBrush x:Key="LogIconMask" ImageSource="/ArpMonitor;component/log-file.png" Stretch="Uniform"/>
+        <ImageBrush x:Key="HostsIconMask" ImageSource="/ArpMonitor;component/table-list.png" Stretch="Uniform"/>
+        <ImageBrush x:Key="OptionsIconMask" ImageSource="/ArpMonitor;component/settings.png" Stretch="Uniform"/>
+        <ImageBrush x:Key="AboutIconMask" ImageSource="/ArpMonitor;component/info.png" Stretch="Uniform"/>
     </Window.Resources>
 
     <DockPanel>
-        <Border DockPanel.Dock="Left" Width="168" Background="White" BorderBrush="#FFDCE2EA" BorderThickness="0,0,1,0">
+        <Border DockPanel.Dock="Left" Width="168" Background="#FFEAF3FA" BorderBrush="#FFD4E3EF" BorderThickness="0,0,1,0">
             <DockPanel>
                 <StackPanel DockPanel.Dock="Top" Margin="16,18,12,18">
                     <TextBlock Text="ArpMonitor" FontSize="20" FontWeight="Bold" Foreground="#FF21324B"/>
                     <TextBlock Text="Network activity" FontSize="11" Foreground="#FF778399" Margin="0,3,0,0"/>
                 </StackPanel>
                 <StackPanel>
-                    <Button x:Name="EventsNavButton" Style="{StaticResource NavButton}" Click="NavigateEvents_Click"><StackPanel Orientation="Horizontal"><Border Width="34" Height="34" CornerRadius="8" Background="#FFEAF0FF" Margin="0,0,11,0"><Image Source="/ArpMonitor;component/calendar-day.png" Width="19" Height="19" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><TextBlock Text="Events" VerticalAlignment="Center"/></StackPanel></Button>
-                    <Button x:Name="LogNavButton" Style="{StaticResource NavButton}" Click="NavigateLog_Click"><StackPanel Orientation="Horizontal"><Border Width="34" Height="34" CornerRadius="8" Background="#FFEAF5F3" Margin="0,0,11,0"><Image Source="/ArpMonitor;component/log-file.png" Width="19" Height="19" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><TextBlock Text="ARP Log" VerticalAlignment="Center"/></StackPanel></Button>
-                    <Button x:Name="HostsNavButton" Style="{StaticResource NavButton}" Click="NavigateHosts_Click"><StackPanel Orientation="Horizontal"><Border Width="34" Height="34" CornerRadius="8" Background="#FFF0EDFA" Margin="0,0,11,0"><Image Source="/ArpMonitor;component/table-list.png" Width="19" Height="19" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><TextBlock Text="IP - MAC" VerticalAlignment="Center"/></StackPanel></Button>
-                    <Button x:Name="OptionsNavButton" Style="{StaticResource NavButton}" Click="NavigateOptions_Click"><StackPanel Orientation="Horizontal"><Border Width="34" Height="34" CornerRadius="8" Background="#FFFFF3E7" Margin="0,0,11,0"><Image Source="/ArpMonitor;component/settings.png" Width="19" Height="19" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><TextBlock Text="Options" VerticalAlignment="Center"/></StackPanel></Button>
-                    <Button x:Name="AboutNavButton" Style="{StaticResource NavButton}" Click="NavigateAbout_Click"><StackPanel Orientation="Horizontal"><Border Width="34" Height="34" CornerRadius="8" Background="#FFEAF3F0" Margin="0,0,11,0"><Image Source="/ArpMonitor;component/info.png" Width="19" Height="19" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><TextBlock Text="About" VerticalAlignment="Center"/></StackPanel></Button>
+                    <Button x:Name="EventsNavButton" Style="{StaticResource NavButton}" Click="NavigateEvents_Click"><StackPanel Orientation="Horizontal"><Rectangle Width="19" Height="19" Fill="#FF4776BE" OpacityMask="{StaticResource EventsIconMask}" Margin="7.5,0,18.5,0"/><TextBlock Text="Events" VerticalAlignment="Center"/></StackPanel></Button>
+                    <Button x:Name="LogNavButton" Style="{StaticResource NavButton}" Click="NavigateLog_Click"><StackPanel Orientation="Horizontal"><Rectangle Width="19" Height="19" Fill="#FF328579" OpacityMask="{StaticResource LogIconMask}" Margin="7.5,0,18.5,0"/><TextBlock Text="ARP Log" VerticalAlignment="Center"/></StackPanel></Button>
+                    <Button x:Name="HostsNavButton" Style="{StaticResource NavButton}" Click="NavigateHosts_Click"><StackPanel Orientation="Horizontal"><Rectangle Width="19" Height="19" Fill="#FF765CB3" OpacityMask="{StaticResource HostsIconMask}" Margin="7.5,0,18.5,0"/><TextBlock Text="IP - MAC" VerticalAlignment="Center"/></StackPanel></Button>
+                    <Button x:Name="OptionsNavButton" Style="{StaticResource NavButton}" Click="NavigateOptions_Click"><StackPanel Orientation="Horizontal"><Rectangle Width="19" Height="19" Fill="#FFB9772E" OpacityMask="{StaticResource OptionsIconMask}" Margin="7.5,0,18.5,0"/><TextBlock Text="Options" VerticalAlignment="Center"/></StackPanel></Button>
+                    <Button x:Name="AboutNavButton" Style="{StaticResource NavButton}" Click="NavigateAbout_Click"><StackPanel Orientation="Horizontal"><Rectangle Width="19" Height="19" Fill="#FF347D91" OpacityMask="{StaticResource AboutIconMask}" Margin="7.5,0,18.5,0"/><TextBlock Text="About" VerticalAlignment="Center"/></StackPanel></Button>
                 </StackPanel>
-                <Border DockPanel.Dock="Bottom" Margin="14,10" Padding="10" Background="#FFF5F7FA" CornerRadius="6">
+                <Border DockPanel.Dock="Bottom" Margin="14,10" Padding="10" Background="Transparent" CornerRadius="6">
                     <StackPanel>
                         <TextBlock Text="CAPTURE STATUS" FontSize="10" FontWeight="SemiBold" Foreground="#FF7A8596"/>
                         <StackPanel Orientation="Horizontal" Margin="0,7,0,0">

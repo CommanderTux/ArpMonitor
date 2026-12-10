@@ -320,11 +320,12 @@ public partial class MainWindow : Window
         page.Visibility = Visibility.Visible;
         PageTitle.Text = title;
 
-        EventsNavButton.Background = page == EventsPage ? new SolidColorBrush(Color.FromRgb(241, 245, 251)) : Brushes.Transparent;
-        LogNavButton.Background = page == LogPage ? new SolidColorBrush(Color.FromRgb(241, 245, 251)) : Brushes.Transparent;
-        HostsNavButton.Background = page == HostsPage ? new SolidColorBrush(Color.FromRgb(241, 245, 251)) : Brushes.Transparent;
-        OptionsNavButton.Background = page == OptionsPage ? new SolidColorBrush(Color.FromRgb(241, 245, 251)) : Brushes.Transparent;
-        AboutNavButton.Background = page == AboutPage ? new SolidColorBrush(Color.FromRgb(241, 245, 251)) : Brushes.Transparent;
+        var selectedBackground = new SolidColorBrush(Color.FromRgb(220, 234, 245));
+        EventsNavButton.Background = page == EventsPage ? selectedBackground : Brushes.Transparent;
+        LogNavButton.Background = page == LogPage ? selectedBackground : Brushes.Transparent;
+        HostsNavButton.Background = page == HostsPage ? selectedBackground : Brushes.Transparent;
+        OptionsNavButton.Background = page == OptionsPage ? selectedBackground : Brushes.Transparent;
+        AboutNavButton.Background = page == AboutPage ? selectedBackground : Brushes.Transparent;
     }
 
     private bool EventMatches(object item)

@@ -17,3 +17,6 @@ Installer/Output/
 # Runtime logs and temporary files
 *.log
 *.tmp
+
+# Original-app reference screenshots (keep local, never publish)
+ChatGPT Image Dec 10, 2026,*.png

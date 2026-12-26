@@ -1,0 +1,26 @@
+[package]
+name = "arp-monitor"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.95"
+description = "Windows ARP activity and IP-to-MAC monitor"
+license = "GPL-3.0-only"
+build = "build.rs"
+
+[[bin]]
+name = "ArpMonitor"
+path = "src/main.rs"
+
+[dependencies]
+arboard = "3.7"
+chrono = { version = "0.4", features = ["serde", "clock"] }
+eframe = { version = "=0.38.1", default-features = false, features = ["default_fonts", "glow"] }
+pcap = "2.5"
+rfd = "0.18"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true

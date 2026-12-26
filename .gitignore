@@ -13,6 +13,8 @@ obj/
 # Generated installer package and intermediate output
 Installer/Package/
 Installer/Output/
+rust-port/target/
+rust-port/dist/
 
 # Runtime logs and temporary files
 *.log

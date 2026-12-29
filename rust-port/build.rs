@@ -34,4 +34,19 @@ fn main() {
     println!("cargo:rustc-link-search=native={}", library_directory.display());
     println!("cargo:rustc-link-lib=delayimp");
     println!("cargo:rustc-link-arg-bin=ArpMonitor=/DELAYLOAD:wpcap.dll");
+
+    let manifest_directory = PathBuf::from(env::var_os("CARGO_MANIFEST_DIR").unwrap());
+    let icon_path = manifest_directory.join("..").join("app.ico");
+    println!("cargo:rerun-if-changed={}", icon_path.display());
+    if !icon_path.is_file() {
+        panic!("Could not find the ArpMonitor icon at {}", icon_path.display());
+    }
+    let mut resource = winres::WindowsResource::new();
+    resource
+        .set_icon(icon_path.to_str().expect("icon path must be valid Unicode"))
+        .set("FileDescription", "ArpMonitor")
+        .set("ProductName", "ArpMonitor");
+    resource
+        .compile()
+        .unwrap_or_else(|error| panic!("Could not embed the ArpMonitor Windows icon: {error}"));
 }

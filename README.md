@@ -4,7 +4,7 @@ ArpMonitor monitors ARP activity on Windows and tracks IP-to-MAC mappings. The c
 
 ## Install
 
-Download `ArpMonitor-Setup-1.0.0.exe` from the [latest GitHub release](https://github.com/CommanderTux/ArpMonitor/releases/latest) and run it. The installer requests administrator approval and defaults to `%ProgramFiles%\ArpMonitor`. It creates a Start Menu shortcut and offers an optional desktop shortcut.
+Download `ArpMonitor-Setup-1.0.1.exe` from the [latest GitHub release](https://github.com/CommanderTux/ArpMonitor/releases/latest) and run it. The installer requests administrator approval and defaults to `%ProgramFiles%\ArpMonitor`. It creates a Start Menu shortcut and offers an optional desktop shortcut.
 
 ArpMonitor requires Npcap for live packet capture. Npcap is a separate prerequisite and is not bundled with this installer. Install Npcap with its packet capture driver before starting a capture.
 
@@ -19,7 +19,7 @@ Install the stable Rust toolchain, Visual Studio C++ Build Tools, a Windows SDK,
 .\BuildRustInstaller.ps1
 ```
 
-The executable is written to `rust-port\target\release\ArpMonitor.exe`; the installer is written to `rust-port\dist\ArpMonitor-Setup-1.0.0.exe`. Building the installer requires Inno Setup 7 (the script also accepts Inno Setup 6).
+The executable is written to `rust-port\target\release\ArpMonitor.exe`; the installer is written to `rust-port\dist\ArpMonitor-Setup-1.0.1.exe`. Building the installer requires Inno Setup 7 (the script also accepts Inno Setup 6).
 
 See [rust-port/README.md](rust-port/README.md) for Rust project details and [THIRD-PARTY-NOTICES.md](rust-port/THIRD-PARTY-NOTICES.md) for dependency licenses.
 

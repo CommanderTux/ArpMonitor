@@ -24,5 +24,5 @@ if ($LASTEXITCODE -ne 0) {
     throw "Inno Setup failed with exit code $LASTEXITCODE"
 }
 
-$installerPath = Join-Path $projectDirectory 'dist\ArpMonitor-Setup-1.0.0.exe'
+$installerPath = Join-Path $projectDirectory 'dist\ArpMonitor-Setup-1.0.1.exe'
 Write-Host "Installer created at: $installerPath" -ForegroundColor Green

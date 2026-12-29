@@ -13,7 +13,7 @@ $env:NPCAP_SDK_DIR = 'C:\path\to\npcap-sdk'
 ..\BuildRust.ps1
 ```
 
-The executable is `target\release\ArpMonitor.exe`; the build script also copies the default settings and license notices there. To build the Program Files installer after building the executable, run `..\BuildRustInstaller.ps1`; the installer is created at `dist\ArpMonitor-Setup-1.0.0.exe` and uses Inno Setup 7 (the script also accepts Inno Setup 6). The first build needs internet access so Cargo can download the Rust crates. If building directly with Cargo, set `LIBPCAP_LIBDIR` to the SDK library folder for the target architecture as well (for example, `Join-Path $env:NPCAP_SDK_DIR 'Lib\x64'`).
+The executable is `target\release\ArpMonitor.exe`; the build script also copies the default settings and license notices there. The Windows icon comes from the repository's `app.ico` and is embedded in the executable and installer shortcuts. To build the Program Files installer after building the executable, run `..\BuildRustInstaller.ps1`; the installer is created at `dist\ArpMonitor-Setup-1.0.1.exe` and uses Inno Setup 7 (the script also accepts Inno Setup 6). The first build needs internet access so Cargo can download the Rust crates. If building directly with Cargo, set `LIBPCAP_LIBDIR` to the SDK library folder for the target architecture as well (for example, `Join-Path $env:NPCAP_SDK_DIR 'Lib\x64'`).
 
 Live capture requires Npcap. Install Npcap with its packet capture driver and run ArpMonitor with the permissions required by that Npcap installation. The Rust executable does not bundle Npcap.
 

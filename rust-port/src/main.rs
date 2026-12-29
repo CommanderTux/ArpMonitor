@@ -1208,6 +1208,7 @@ fn main() -> eframe::Result {
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
             .with_title("ArpMonitor")
+            .with_icon(load_app_icon())
             .with_inner_size([1160.0, 760.0])
             .with_min_inner_size([920.0, 600.0]),
         ..Default::default()
@@ -1220,6 +1221,20 @@ fn main() -> eframe::Result {
             Ok(Box::new(ArpMonitorApp::new()))
         }),
     )
+}
+
+fn load_app_icon() -> egui::IconData {
+    let image = image::load_from_memory_with_format(
+        include_bytes!("../../app.ico"),
+        image::ImageFormat::Ico,
+    )
+    .expect("the built-in ArpMonitor icon must be a valid ICO file")
+    .into_rgba8();
+    egui::IconData {
+        width: image.width(),
+        height: image.height(),
+        rgba: image.into_raw(),
+    }
 }
 
 #[cfg(target_os = "windows")]
